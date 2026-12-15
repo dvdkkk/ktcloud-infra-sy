@@ -64,14 +64,17 @@ export const Hero: React.FC = () => {
               <div className="flex items-center gap-3">
                 <Cpu className="text-red-600 hidden md:block" size={32} />
                 <h2 id="course-title" className="text-2xl md:text-4xl font-black text-white tracking-tighter">
-                  KT Cloud 클라우드 엔지니어링 (인프라) 전문가과정
+                  KT Cloud <span className="text-red-600">|</span> kt cloud 클라우드 인프라 - 7회차
                 </h2>
               </div>
+              <p className="text-zinc-300 text-sm md:text-base font-bold break-keep">
+                확장성과 안정성을 구축하는 인프라 전문가 과정 <span className="text-red-500">(단독오픈!)</span>
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Recruitment Info Summary (6 Items) */}
+        {/* Recruitment Info Summary */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 w-full border-t border-white/10 pt-10 bg-black/10 backdrop-blur-sm rounded-2xl">
           {hero.stats.map((stat, idx) => (
             <div key={idx} className="flex flex-col items-center justify-center p-4 rounded-xl bg-zinc-900/40 border border-white/5 hover:border-red-600/30 transition-colors group">
@@ -82,6 +85,11 @@ export const Hero: React.FC = () => {
               <p className={`text-sm md:text-lg font-black break-keep ${stat.value.includes('모집 중') ? 'text-red-600' : stat.label === '교육기간' ? 'text-yellow-400' : 'text-white'}`}>
                 {stat.value}
               </p>
+              {stat.sub && (
+                <p className="text-[11px] text-zinc-400 mt-1.5 leading-snug whitespace-pre-line break-keep">
+                  {stat.sub}
+                </p>
+              )}
             </div>
           ))}
         </div>

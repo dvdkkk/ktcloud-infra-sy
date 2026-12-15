@@ -47,7 +47,7 @@ export interface HeroContent {
   title: string;
   highlight: string;
   description: string;
-  stats: { label: string; value: string }[];
+  stats: { label: string; value: string; sub?: string }[];
 }
 
 export interface IntroContent {

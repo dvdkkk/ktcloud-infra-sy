@@ -44,15 +44,6 @@ const Reveal: React.FC<RevealProps> = ({ children, className = "", delay = 0 }) 
 export const EmploymentSupport: React.FC = () => {
   const programs = [
     {
-      id: 5,
-      title: "우수 수료생 채용 지원 시 우대",
-      desc: "탁월한 성과를 인정받은 우수 수료생은 kt cloud 채용 과정에서 우대 혜택을 받아 취업 경쟁력을 높일 수 있습니다.",
-      icon: Award,
-      color: "text-yellow-400",
-      bgHover: "group-hover:bg-yellow-500/10",
-      borderHover: "group-hover:border-yellow-500/50"
-    },
-    {
       id: 1,
       title: "kt cloud 현직자 멘토링",
       desc: "현직 전문가와의 1:1 혹은 그룹 멘토링을 통해 실무 경험과 진로 방향에 대한 깊이 있는 인사이트를 얻습니다.",
@@ -63,8 +54,8 @@ export const EmploymentSupport: React.FC = () => {
     },
     {
       id: 2,
-      title: "TECH UP 연합 해커톤",
-      desc: "TECH UP의 훈련생들이 모여 아이디어를 구체화하고 팀워크로 완성하며 실전 같은 프로젝트 경험을 쌓는 대규모 해커톤입니다.",
+      title: "TECH UP 해커톤",
+      desc: "훈련생들이 모여 아이디어를 구체화하고 팀워크로 완성하며 실전 같은 프로젝트 경험을 쌓는 대규모 해커톤입니다.",
       icon: Trophy,
       color: "text-yellow-500",
       bgHover: "group-hover:bg-yellow-500/10",
@@ -73,7 +64,7 @@ export const EmploymentSupport: React.FC = () => {
     {
       id: 3,
       title: "kt cloud 현직자 특강",
-      desc: "업계 전문가들이 직접 전하는 생생한 현장 사례와 노하우를 통해 최신 기술 동향과 직무 역량을 배울 수 있습니다.",
+      desc: "업계 전문가들이 직접 전하는 생생한 현장 사례와 최신 기술 동향을 통해 직무 역량을 배울 수 있습니다.",
       icon: Mic2,
       color: "text-purple-500",
       bgHover: "group-hover:bg-purple-500/10",
@@ -89,6 +80,15 @@ export const EmploymentSupport: React.FC = () => {
       borderHover: "group-hover:border-emerald-500/50"
     },
     {
+      id: 5,
+      title: "우수 수료생 채용 지원 시 우대",
+      desc: "탁월한 성과를 인정받은 우수 수료생은 kt cloud 채용 과정에서 우대 혜택을 받아 취업 경쟁력을 높일 수 있습니다.",
+      icon: Award,
+      color: "text-yellow-400",
+      bgHover: "group-hover:bg-yellow-500/10",
+      borderHover: "group-hover:border-yellow-500/50"
+    },
+    {
       id: 6,
       title: "이력서, 포트폴리오 컨설팅",
       desc: "체계적인 피드백을 통해 직무에 맞는 이력서와 포트폴리오를 완성도 있게 준비할 수 있습니다.",
@@ -96,6 +96,21 @@ export const EmploymentSupport: React.FC = () => {
       color: "text-pink-500",
       bgHover: "group-hover:bg-pink-500/10",
       borderHover: "group-hover:border-pink-500/50"
+    }
+  ];
+
+  const mentors = [
+    {
+      name: "이정택",
+      role: "Cloud컨설팅팀 | kt cloud 클라우드 인프라",
+      headline: "디지털 기반을 설계하고 구축할 클라우드 건축가 모집",
+      message: "kt cloud의 15년 이상 축적된 데이터센터 운영 노하우를 바탕으로 설계된 이 과정은 실무에 즉시 투입 가능한 인프라 전문가를 양성합니다. 가상화 기술, 네트워크 구성, 스토리지 최적화부터 인프라 자동화, 모니터링 시스템 구축까지 클라우드 인프라의 A부터 Z까지 마스터하게 됩니다. 고객의 비즈니스가 안정적으로 성장할 수 있는 토대를 마련하는 클라우드 인프라 전문가로 성장하길 기대합니다."
+    },
+    {
+      name: "윤민상",
+      role: "Cloud컨설팅팀 | kt cloud 클라우드 인프라",
+      headline: "클라우드 컴퓨팅이 산업 혁신의 중심",
+      message: "kt cloud의 인프라 과정은 멀티/하이브리드 클라우드 설계, 관리, 최적화에 이르기까지 체계적인 지식과 실무 경험을 제공합니다. 수료생들이 클라우드 인프라 분야에서 인정받는 전문가로 성장하길 기대합니다."
     }
   ];
 
@@ -160,6 +175,35 @@ export const EmploymentSupport: React.FC = () => {
               </Reveal>
             );
           })}
+        </div>
+
+        {/* Mentors */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+          {mentors.map((mentor, idx) => (
+            <Reveal key={mentor.name} delay={idx * 150} className="h-full">
+              <div className="h-full bg-zinc-900/40 border border-zinc-800 p-8 rounded-3xl hover:border-red-600/30 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-5 pb-4 border-b border-zinc-800/80">
+                    <div className="w-12 h-12 rounded-full bg-zinc-950 border border-red-600/40 flex items-center justify-center text-red-500 font-black text-lg">
+                      {mentor.name[0]}
+                    </div>
+                    <div>
+                      <p className="text-white font-bold text-lg">
+                        {mentor.name} <span className="text-red-500 text-sm font-bold ml-1">멘토</span>
+                      </p>
+                      <p className="text-zinc-400 text-xs">{mentor.role}</p>
+                    </div>
+                  </div>
+                  <h4 className="text-white font-bold text-base md:text-lg mb-3 break-keep">
+                    {mentor.headline}
+                  </h4>
+                  <p className="text-zinc-400 text-sm leading-relaxed break-keep">
+                    {mentor.message}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
 
         {/* Bottom CTA */}

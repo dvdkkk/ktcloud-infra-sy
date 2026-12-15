@@ -5,7 +5,7 @@ import { COURSES, EMPLOYMENT_STATUS, PROCESS_STEPS } from '../constants';
 
 const defaultContent: SiteContent = {
   hero: {
-    badge: "100% 온라인 실시간 과정!",
+    badge: "100% 온라인 실시간 강의!",
     title: "KT Cloud \n클라우드 엔지니어링",
     highlight: "(인프라)전문가과정",
     description: "\n으로 거듭나세요",
@@ -13,15 +13,15 @@ const defaultContent: SiteContent = {
       { label: '교육기간', value: '27.1.12 ~ 27.8.3' },
       { label: '교육시간', value: '평일 09:00~18:00 (1일 8시간)' },
       { label: '교육방법', value: '100% 온라인 실시간' },
-      { label: '자비부담금', value: '0 ~ 60만원' },
-      { label: '훈련장려금', value: '매월 30만원 + α' },
+      { label: '자비부담금', value: '0 ~ 60만원', sub: '(19,166,400원 정부지원)\n* 지원 유형에 따라 자비 부담금 발생 또는 전부 지원' },
+      { label: '훈련장려금', value: '매월 30만원 + α', sub: '국민취업지원제도 1유형 시 60만원 추가 지급' },
     ]
   },
   intro: {
-    badge: "VISSON",
-    title1: "왜? KT클라우드 인프라 기술을",
-    highlight: "배워야 할까?",
-    title2: "",
+    badge: "VISION",
+    title1: "왜? ",
+    highlight: "KT클라우드 인프라 기술",
+    title2: "을\n배워야 할까?",
     description: "100% 온라인 실시간 강의!",
     images: [
       "https://postfiles.pstatic.net/MjAyNjAzMjNfMTUg/MDAxNzc0MjQ3ODgxNzA0.9nl7OFQdRRxgs1OFBkfZmK3Te8TBQvi6WULjx2MiDlsg.T-Cg2WURkmLN-psRRwx_JtJew78PuN8yS1wz2Wf8Ts0g.JPEG/news_img01.jpg?type=w966",
@@ -48,11 +48,11 @@ const defaultContent: SiteContent = {
   strategy: {
     items: [
       { title: "실시간 온라인 교육", desc: "다양한 온라인 협업 툴을 통한 최적의 교육환경 제공" },
-      { title: "프로젝트 클라우드 지원", desc: "팀 프로젝트의 성장을 위해 클라우드 비용을 지원합니다." },
+      { title: "프로젝트 비용 지원", desc: "팀 프로젝트의 성장을 위해 클라우드 비용을 지원합니다." },
       { title: "생성형 AI 도구 지원", desc: "AI와 함께라면 학습이 더 빠르고 똑똑해집니다." },
-      { title: "인프런 콘텐츠 제공", desc: "합격 시점부터 한 달 간 인프런 강의를 무제한으로 수강하실 수 있습니다." },
-      { title: "훈련 교재 제공", desc: "학습 및 지식 성장을 위해 선정된 전문 서적을 제공합니다." },
-      { title: "모의 코딩 테스트 지원", desc: "실전 같은 모의 테스트로 실력을 검증하고 한 단계 도약하세요." },
+      { title: "훈련 교재 제공", desc: "학습 및 실습을 위해 선정된 전문 서적을 제공합니다." },
+      { title: "kt cloud 플랫폼 지원", desc: "학습 및 실습을 위해 kt cloud 플랫폼을 제공합니다." },
+      { title: "채용 연계 지원", desc: "TECH UP 교육생 및 수료생을 대상으로 기업과의 채용 연계 기회를 제공합니다. (* kt cloud, 토스뱅크 등 채용 연계 기업은 추후 추가 또는 변경될 수 있습니다.)" },
       { title: "성장 격려금 제공", desc: "대회 수상 시 성장 격려금으로 최대 50만원 제공됩니다." },
       { title: "훈련 장려금 제공", desc: "성장과 연계된 장려금으로 월 최대 300,000원의 훈련장려금이 지급됩니다." },
       { title: "학습용 노트북 대여", desc: "최적의 환경에서 학습할 수 있도록 노트북을 제공합니다." }
@@ -85,9 +85,9 @@ interface ContentContextType {
 
 const ContentContext = createContext<ContentContextType | undefined>(undefined);
 
-// 버전을 v11로 올려서 로컬 스토리지를 강제 갱신함
-const STORAGE_KEY = 'site_content_v11';
-const LOG_KEY = 'visitor_logs_v11';
+// 버전을 v12로 올려서 로컬 스토리지를 강제 갱신함
+const STORAGE_KEY = 'site_content_v12';
+const LOG_KEY = 'visitor_logs_v12';
 
 export const ContentProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [content, setContent] = useState<SiteContent>(defaultContent);
